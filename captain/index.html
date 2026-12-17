@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmBridge Captain | Delivery Partner App</title>
+  <link rel="icon" type="image/png" href="/captain/logo.png">
+  <link rel="manifest" href="/captain/manifest.json">
+  <meta name="theme-color" content="#1B5E3A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="/captain/styles.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem("fb_theme");
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="cap-header">
+    <a class="cap-brand" href="/captain/">
+      <img src="/captain/logo.png" alt="FarmBridge Captain" class="cap-logo-wide">
+    </a>
+    <div class="cap-header-right">
+      <a class="btn btn-outline" href="/">Marketplace</a>
+      <button class="btn btn-theme" id="capThemeBtn" type="button" title="Switch light or dark mode">🌙 Dark</button>
+      <div id="headerControls" class="cap-header-actions"></div>
+    </div>
+  </header>
+
+  <main id="captainApp" class="cap-main">
+    <div class="cap-loading">Loading FarmBridge Captain...</div>
+  </main>
+
+  <nav id="bottomNav" class="cap-bottom-nav" hidden>
+    <button data-tab="dashboard" class="active">Dashboard</button>
+    <button data-tab="requests">Requests <span id="navReqBadge" class="badge" hidden>0</span></button>
+    <button data-tab="deliveries">Deliveries</button>
+    <button data-tab="profile">Profile</button>
+  </nav>
+
+  <div id="captainModal"></div>
+  <div id="captainToast" class="cap-toast" hidden></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/captain/app.js"></script>
+</body>
+</html>

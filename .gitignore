@@ -1,0 +1,25 @@
+node_modules/
+.env
+.DS_Store
+uploads/products/*
+!uploads/products/.gitkeep
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.local
+
+# System files
+.DS_Store
+
+# Uploaded product images
+uploads/products/*
+!uploads/products/.gitkeep
+
+# Build files
+dist/
+build/
+
+# Logs
+*.log

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmBridge | Verified farm-fresh produce, direct from farmers</title>
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem("fb_theme");
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHomeLink">
+      <img src="/logo.png" alt="FarmBridge - Grow, Order, Deliver" class="brand-logo-wide">
+    </a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#products">Products</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <div class="topbar-right">
+      <button class="btn btn-theme" id="themeToggleBtn" type="button" title="Switch light or dark mode" aria-label="Toggle dark mode">🌙 Dark</button>
+      <div class="nav-actions" id="navActions">
+        <button class="btn btn-admin" id="adminNav">Admin</button>
+        <button class="btn btn-captain" id="captainNav">Captain</button>
+        <button class="btn btn-light" id="loginNav">Log in</button>
+        <button class="btn btn-primary" id="registerNav">Create account</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+    <div class="empty" style="padding:72px 20px;">Loading FarmBridge...</div>
+  </main>
+
+  <template id="landingTemplate">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">FARM-FRESH, DIRECT AND VERIFIED</span>
+        <h1>Buy produce straight<br><em>from verified farmers.</em></h1>
+        <p>Browse listings from many farms in one place, check every farm and listing before you order, and follow your order, payment and delivery from harvest to doorstep.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-large" id="exploreBtn">Explore produce <span>→</span></button>
+          <button class="btn btn-outline btn-large" id="joinBtn">Join FarmBridge</button>
+        </div>
+        <div class="trust">
+          <div class="avatars"><span>F</span><span>B</span><span>D</span></div>
+          <span>Built for farmers, buyers and delivery partners</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-image">
+          <div class="floating-card">
+            <span class="dot"></span>
+            <div><b>Verified farm</b><small>Identity and listing checked by an admin</small></div>
+            <strong>✓</strong>
+          </div>
+        </div>
+        <div class="stat-card"><b>Farm to buyer,</b><span>no middlemen.</span></div>
+      </div>
+    </section>
+
+    <section class="benefits" id="features">
+      <div><span class="benefit-icon">✓</span><b>Verified farmers</b><small>Admins check each farm before it can sell.</small></div>
+      <div><span class="benefit-icon">▦</span><b>Many farms, one cart</b><small>Order from several farmers in a single checkout.</small></div>
+      <div><span class="benefit-icon">₹</span><b>Clear payments</b><small>See payment status on every order.</small></div>
+      <div><span class="benefit-icon">⌖</span><b>Track every step</b><small>Order, payment and delivery timeline in one place.</small></div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">FRESH ON FARMBRIDGE</span>
+          <h2>Approved produce listings</h2>
+          <p>Every listing shown here was reviewed by an admin. Log in as a buyer to add items to your cart.</p>
+        </div>
+        <input id="searchBox" class="search" placeholder="Search produce or category...">
+      </div>
+      <div id="landingCategoryPills" class="filter-pills" style="margin-bottom:16px;"></div>
+      <div id="productGrid" class="product-grid"><div class="empty">Loading products...</div></div>
+    </section>
+
+    <section class="section split" id="nearby">
+      <div>
+        <span class="eyebrow">GROW TOGETHER</span>
+        <h2>A trusted local produce network</h2>
+        <p>Farmers get a direct channel to sell. Buyers get verified sources. Share GPS location during setup so nearby delivery captains can be matched accurately.</p>
+        <button class="btn btn-outline" id="nearbyJoin">Join the network</button>
+      </div>
+      <div class="network-card">
+        <div class="network-row"><span class="network-icon">🌾</span><div><b>Farmers</b><small>List produce, accept orders, confirm payment</small></div><span class="pill">Sellers</span></div>
+        <div class="network-row"><span class="network-icon">🛒</span><div><b>Buyers</b><small>Browse, order and track from many farms</small></div><span class="pill">Buyers</span></div>
+        <div class="network-row"><span class="network-icon">🛡️</span><div><b>Admins</b><small>Verify farms and listings; every action is logged</small></div><span class="pill">Trust</span></div>
+      </div>
+    </section>
+
+    <section class="section how" id="how">
+      <span class="eyebrow">SIMPLE FROM FIELD TO DOOR</span>
+      <h2>How FarmBridge works</h2>
+      <div class="steps">
+        <div><b>01</b><h3>Farmers get verified</h3><p>Register your farm and an admin verifies it.</p></div>
+        <div><b>02</b><h3>Listings are reviewed</h3><p>Each produce listing is approved before buyers see it.</p></div>
+        <div><b>03</b><h3>Buyers order</h3><p>Pick produce from several farms and check out once.</p></div>
+        <div><b>04</b><h3>Track everything</h3><p>Follow order, payment and delivery status.</p></div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div>
+        <h2>Ready to buy or sell farm-fresh?</h2>
+        <p>Join farmers and buyers on a marketplace built on trust.</p>
+      </div>
+      <button class="btn btn-white btn-large" id="ctaRegister">Create free account →</button>
+    </section>
+  </template>
+
+  <footer>
+    <a class="brand" href="#">
+      <img src="/logo.png" alt="FarmBridge" class="brand-logo-wide footer-logo">
+    </a>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#products">Products</a>
+      <a href="#how">How it works</a>
+    </div>
+    <span>© 2026 FarmBridge Platform</span>
+  </footer>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/admin.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
