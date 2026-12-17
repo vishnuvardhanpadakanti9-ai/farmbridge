@@ -1,3 +1,4 @@
+
 # FarmBridge
 
 A farm-to-buyer produce marketplace with verified farmers, admin-reviewed listings,
@@ -64,3 +65,6 @@ Admin (admin only): `GET /api/admin/stats|users|products|orders|audit-logs`, `PO
 - Verification is only as good as the admin's checks: decide what evidence you require (farm registration ID, photos, a call) and document it.
 - Order quantities are whole numbers; if you need fractional kg, change `quantity` columns to `DECIMAL` and update validation.
 - The logo files are simple placeholders; replace `public/logo.png` and `captain/logo.png`.
+
+# farmbridge
+
